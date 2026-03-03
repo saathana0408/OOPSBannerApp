@@ -10,9 +10,8 @@ String[] lines = {
     String.join(" ", "*   *  ", "*   *  ", "*   *  ", "*     "),
     String.join(" ", "*   *  ", "*   *  ", "****", "     **  "),
     String.join(" ", "*   *  ", "*   *   ","*      ", "     * "),
-    String.join(" ", /* paste your old elements from lines[5] */),
-    String.join(" ", /* paste your old elements from lines[6] */)
-};
+    String.join(" ", "  *    ",  " *    ", "*      ",  "  ** "/),
+}
         for (String line : lines) {
             System.out.println(line);
         }
