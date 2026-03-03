@@ -2,7 +2,7 @@ public class OOPSBannerApp {
 
     public static void main(String[] args) {
 
-        String[] lines = new String[7];
+    
 
 String[] lines = {
     String.join(" ", "  *   ", "   *  ", "  **** ", " *** "),
