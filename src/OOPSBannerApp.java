@@ -1,58 +1,108 @@
 public class OOPSBannerApp {
 
-    public static void main(String[] args) {
+    // Inner Static Class
+    static class CharacterPatternMap {
 
-        String[] oPattern = getOPattern();
-        String[] pPattern = getPPattern();
-        String[] sPattern = getSPattern();
+        private char character;
+        private String[] pattern;
 
-        // Print OOPS (O O P S)
-        for (int i = 0; i < oPattern.length; i++) {
-            System.out.println(
-                    oPattern[i] + "  " +
-                    oPattern[i] + "  " +
-                    pPattern[i] + "  " +
-                    sPattern[i]
-            );
+        // Constructor
+        public CharacterPatternMap(char character, String[] pattern) {
+            this.character = character;
+            this.pattern = pattern;
+        }
+
+        // Getter for character
+        public char getCharacter() {
+            return character;
+        }
+
+        // Getter for pattern
+        public String[] getPattern() {
+            return pattern;
         }
     }
 
-    // Method to generate O pattern
-    public static String[] getOPattern() {
-        return new String[]{
-                "  *  ",
-                " *   * ",
-                "*     *",
-                "*     *",
-                "*     *",
-                " *   * ",
-                "  *  "
-        };
+    // Create Character Pattern Maps
+    public static CharacterPatternMap[] createCharacterPatternMaps() {
+
+        CharacterPatternMap[] maps = new CharacterPatternMap[4];
+
+        maps[0] = new CharacterPatternMap('O', new String[]{
+                " * ",
+                "*   *",
+                "*   *",
+                "*   *",
+                "*   *",
+                "*   *",
+                " * "
+        });
+
+        maps[1] = new CharacterPatternMap('P', new String[]{
+                "** ",
+                "*   *",
+                "*   *",
+                "** ",
+                "*    ",
+                "*    ",
+                "*    "
+        });
+
+        maps[2] = new CharacterPatternMap('S', new String[]{
+                " **",
+                "*    ",
+                "*    ",
+                " * ",
+                "    *",
+                "    *",
+                "** "
+        });
+
+        maps[3] = new CharacterPatternMap(' ', new String[]{
+                "     ",
+                "     ",
+                "     ",
+                "     ",
+                "     ",
+                "     ",
+                "     "
+        });
+
+        return maps;
     }
 
-    // Method to generate P pattern
-    public static String[] getPPattern() {
-        return new String[]{
-                " **  ",
-                " *   * ",
-                " *   * ",
-                " **  ",
-                " *     ",
-                " *     ",
-                " *     "
-        };
+    // Get pattern for a character
+    public static String[] getCharacterPattern(char ch, CharacterPatternMap[] maps) {
+
+        for (CharacterPatternMap map : maps) {
+            if (map.getCharacter() == ch) {
+                return map.getPattern();
+            }
+        }
+
+        return maps[3].getPattern();
     }
 
-    // Method to generate S pattern
-    public static String[] getSPattern() {
-        return new String[]{
-                "  ** ",
-                " *     ",
-                " *     ",
-                "  *  ",
-                "     * ",
-                "     * ",
-                " **  "
-        };
+    // Print the banner message
+    public static void printMessage(String message, CharacterPatternMap[] maps) {
+
+        for (int i = 0; i < 7; i++) {
+
+            for (char ch : message.toCharArray()) {
+
+                String[] pattern = getCharacterPattern(ch, maps);
+                System.out.print(pattern[i] + " ");
+            }
+
+            System.out.println();
+        }
+    }
+
+    // Main Method
+    public static void main(String[] args) {
+
+        CharacterPatternMap[] maps = createCharacterPatternMaps();
+
+        printMessage("OOPS", maps);
     }
 }
